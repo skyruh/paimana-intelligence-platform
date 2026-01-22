@@ -292,7 +292,10 @@ def api_projects():
 def api_analytics():
     """Get analytics report"""
     data = load_or_generate_data()
-    return jsonify(data['analytics'])
+    # Convert to JSON string and back to handle numpy/pandas types
+    import json
+    analytics_json = json.dumps(data['analytics'], default=str)
+    return analytics_json, 200, {'Content-Type': 'application/json'}
 
 
 @app.route('/api/quality')
