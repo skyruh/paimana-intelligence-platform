@@ -1,0 +1,128 @@
+{
+  "summary_statistics": {
+    "total_projects": 50,
+    "delayed_projects": 19,
+    "on_time_projects": 31,
+    "average_delay_days": -6.24,
+    "max_delay_days": "178",
+    "projects_with_cost_overrun": 9,
+    "average_cost_overrun_percent": 9.841386468767894,
+    "total_sanctioned_cost": "1070000000",
+    "total_expenditure": 785943405.4403213,
+    "average_progress_percent": 62.35237008042914
+  },
+  "top_delayed_projects": [
+    {
+      "project_id": "MAHARASHTRA-0005",
+      "project_name": "Irrigation Development Project - Nashik Sector 5",
+      "district": "Solapur",
+      "delay_days": 178,
+      "physical_progress_percent": 97.85442782235398
+    },
+    {
+      "project_id": "MAHARASHTRA-0013",
+      "project_name": "Irrigation Development Project - Kolhapur Sector 13",
+      "district": "Nashik",
+      "delay_days": 170,
+      "physical_progress_percent": 22.311354619314884
+    },
+    {
+      "project_id": "MAHARASHTRA-0045",
+      "project_name": "Railways Development Project - Pune Sector 45",
+      "district": "Pune",
+      "delay_days": 170,
+      "physical_progress_percent": 75.11525928062099
+    },
+    {
+      "project_id": "MAHARASHTRA-0038",
+      "project_name": "Buildings Development Project - Kolhapur Sector 38",
+      "district": "Mumbai",
+      "delay_days": 152,
+      "physical_progress_percent": 27.711822796280323
+    },
+    {
+      "project_id": "MAHARASHTRA-0037",
+      "project_name": "Railways Development Project - Solapur Sector 37",
+      "district": "Nashik",
+      "delay_days": 147,
+      "physical_progress_percent": 60.70016632697038
+    }
+  ],
+  "top_cost_overruns": [
+    {
+      "project_id": "MAHARASHTRA-0009",
+      "project_name": "Railways Development Project - Kolhapur Sector 9",
+      "cost_overrun_percent": 14.772204798197139,
+      "sanctioned_cost": 48300000,
+      "expenditure_to_date": 55434974.91752922
+    },
+    {
+      "project_id": "MAHARASHTRA-0018",
+      "project_name": "Buildings Development Project - Nashik Sector 18",
+      "cost_overrun_percent": 14.096083732985717,
+      "sanctioned_cost": 8600000,
+      "expenditure_to_date": 9812263.201036772
+    },
+    {
+      "project_id": "MAHARASHTRA-0021",
+      "project_name": "Buildings Development Project - Nagpur Sector 21",
+      "cost_overrun_percent": 13.291162932231448,
+      "sanctioned_cost": 45400000,
+      "expenditure_to_date": 51434187.97123308
+    },
+    {
+      "project_id": "MAHARASHTRA-0002",
+      "project_name": "Buildings Development Project - Aurangabad Sector 2",
+      "cost_overrun_percent": 11.53733064274938,
+      "sanctioned_cost": 20200000,
+      "expenditure_to_date": 22530540.789835375
+    },
+    {
+      "project_id": "MAHARASHTRA-0030",
+      "project_name": "Railways Development Project - Mumbai Sector 30",
+      "cost_overrun_percent": 11.281865815075127,
+      "sanctioned_cost": 3400000,
+      "expenditure_to_date": 3783583.4377125544
+    },
+    {
+      "project_id": "MAHARASHTRA-0014",
+      "project_name": "Roads Development Project - Aurangabad Sector 14",
+      "cost_overrun_percent": 10.847822357561714,
+      "sanctioned_cost": 12200000,
+      "expenditure_to_date": 13523434.32762253
+    }
+  ],
+  "category_analysis": {
+    "Bridges": {
+      "total_projects": 10,
+      "delayed_projects": 4,
+      "average_delay": -16.8,
+      "average_progress": 52.37657655369799
+    },
+    "Buildings": {
+      "total_projects": 11,
+      "delayed_projects": 4,
+      "average_delay": 14.090909090909092,
+      "average_progress": 73.00246842785967
+    },
+    "Irrigation": {
+      "total_projects": 7,
+      "delayed_projects": 2,
+      "average_delay": -46.142857142857146,
+      "average_progress": 67.72159625328202
+    },
+    "Railways": {
+      "total_projects": 12,
+      "delayed_projects": 6,
+      "average_delay": 14.5,
+      "average_progress": 57.587017216340946
+    },
+    "Roads": {
+      "total_projects": 10,
+      "delayed_projects": 3,
+      "average_delay": -15.0,
+      "average_progress": 62.57302054089547
+    }
+  },
+  "generated_at": "2026-01-23T00:10:07.330751"
+}

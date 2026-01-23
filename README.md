@@ -175,6 +175,81 @@ We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guid
 - [ ] Crowdsourced validation
 - [ ] Multi-portal integration (GeM, CPPP)
 
+## Limitations & Current Scope
+
+### MVP Constraints
+
+This is a **hackathon MVP** built to demonstrate core functionality. The following limitations apply to the current version:
+
+#### 1. **Sample Data Generation**
+- **Current State**: The scraper uses `_generate_sample_data()` to create 50 synthetic projects instead of scraping live PAIMANA portal data
+- **Reason**: Real portal requires authentication, has varying HTML structures across states, and rate-limiting constraints
+- **Impact**: Demonstrates the complete pipeline (extraction → audit → analytics → visualization) without requiring live portal access
+- **Future**: Will be adapted to actual PAIMANA portal URLs and HTML structures in production
+
+#### 2. **Basic ML Model**
+- **Current State**: Uses `scikit-learn`'s `LinearRegression` for delay prediction
+- **Limitations**: 
+  - Trained on synthetic data, not historical real-world projects
+  - Simple feature set (progress, expenditure, cost, category)
+  - No time-series or seasonal factors
+- **Future Improvements**:
+  - Random Forest / Gradient Boosting models
+  - Training on 2+ years of historical project data
+  - Advanced features (agency performance, budget allocation timelines, monsoon seasons)
+
+#### 3. **Geocoding Approach**
+- **Current State**: Uses Nominatim (OpenStreetMap) API with fallbacks to pre-defined Maharashtra district coordinates
+- **Reason**: Nominatim has rate limits (1 request/second); not all districts return accurate results
+- **Impact**: Ensures reliable demo with accurate map visualization
+- **Future**: Implement caching, bulk geocoding, and premium geocoding services (Google Maps API)
+
+#### 4. **Dashboard Architecture**
+- **Current State**: Flask-based backend with in-memory data caching
+- **Limitations**:
+  - Data reloads on server restart (no persistence)
+  - Single-threaded, not production-ready for high traffic
+  - No user authentication or multi-tenancy
+- **Future**: Migrate to PostgreSQL/MongoDB for persistence, add Redis caching, implement user accounts
+
+#### 5. **Data Volume**
+- **Current Scope**: 50 sample projects for demonstration
+- **Reason**: Manageable for hackathon demo, ensures fast dashboard loading
+- **Scalability**: Can easily increase to 500+ by modifying `num_projects` parameter
+- **Production Target**: 10,000+ real projects across all states
+
+#### 6. **PDF Extraction**
+- **Current State**: Regex-based pattern matching with PyMuPDF
+- **Limitations**: Requires PDF patterns to match expected formats; brittle to layout changes
+- **Future**: Implement ML-based table extraction (e.g., Camelot, LayoutLM) and OCR for scanned PDFs
+
+#### 7. **Real-time Updates**
+- **Current State**: Static dataset loaded at startup
+- **Future**: Automated monthly scraping pipeline, webhook-based update notifications
+
+#### 8. **Browser Compatibility**
+- **Tested On**: Modern Chrome/Edge
+- **Known Issues**: Plotly.js maps may render slowly on older browsers
+- **Future**: Progressive enhancement, fallback to static images
+
+### What Works Reliably in MVP
+
+✅ **Fully Functional Features**:
+- Data quality audit with 4 anomaly types and A-F grading
+- Delay detection and cost overrun analytics
+- ML-based delay predictions (on sample data)
+- Interactive Plotly map with color-coded project status
+- Category comparison chart
+- Excel export (projects + predictions)
+- RESTful API endpoints (`/api/projects`, `/api/analytics`, `/api/quality-report`, `/api/ml-predictions`)
+- Modular, well-documented codebase
+
+### Known Issues
+
+- **No automated tests**: MVP lacks comprehensive unit tests (planned for Phase 2)
+- **Hardcoded thresholds**: Delay threshold (20%) and quality scoring are hardcoded, not configurable
+- **Limited error handling**: Some edge cases in PDF extraction may not gracefully fail
+
 ## Impact
 
 **Primary Beneficiaries:**

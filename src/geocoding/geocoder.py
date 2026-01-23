@@ -68,7 +68,7 @@ class IndiaGeocoder:
     
     def add_coordinates_to_dataframe(self, df: pd.DataFrame) -> pd.DataFrame:
         """
-        Add latitude and longitude columns to DataFrame
+        Add latitude and longitude columns to DataFrame using real geocoding
         
         Args:
             df: DataFrame with 'district' and 'state' columns
@@ -82,23 +82,47 @@ class IndiaGeocoder:
         
         logger.info(f"Geocoding {len(df)} projects...")
         
+        # Fallback coordinates for common Maharashtra districts
+        fallback_coords = {
+            'Mumbai': (19.0760, 72.8777),
+            'Pune': (18.5204, 73.8567),
+            'Nagpur': (21.1458, 79.0882),
+            'Nashik': (19.9975, 73.7898),
+            'Aurangabad': (19.8762, 75.3433),
+            'Solapur': (17.6599, 75.9064),
+            'Kolhapur': (16.7050, 74.2433)
+        }
+        
         latitudes = []
         longitudes = []
+        successful_geocodes = 0
         
         for _, row in df.iterrows():
-            coords = self.geocode_location(row['district'], row['state'])
-            if coords:
-                latitudes.append(coords[0])
-                longitudes.append(coords[1])
-            else:
-                # Use default coordinates for demonstration (India center)
-                latitudes.append(20.5937)  # Center of India
-                longitudes.append(78.9629)
+            district = row['district']
+            state = row['state']
+            
+            # Try real geocoding first (with error handling)
+            try:
+                coords = self.geocode_location(district, state)
+                if coords:
+                    latitudes.append(coords[0])
+                    longitudes.append(coords[1])
+                    successful_geocodes += 1
+                else:
+                    # Use fallback if available
+                    fallback = fallback_coords.get(district, (19.5, 75.5))
+                    latitudes.append(fallback[0])
+                    longitudes.append(fallback[1])
+            except Exception as e:
+                # On any error, use fallback
+                fallback = fallback_coords.get(district, (19.5, 75.5))
+                latitudes.append(fallback[0])
+                longitudes.append(fallback[1])
         
         df['latitude'] = latitudes
         df['longitude'] = longitudes
         
-        logger.info(f"Geocoding complete. {len([x for x in latitudes if x != 20.5937])} successful lookups")
+        logger.info(f"Geocoding complete. {successful_geocodes}/{len(df)} successful API lookups")
         
         return df
 
